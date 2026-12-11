@@ -688,6 +688,5 @@ material.positionNode = add(
 
 ## See Also
 
-- `threejs-materials` - Built-in material types
-- `threejs-postprocessing` - Full-screen shader effects
-- `threejs-textures` - Texture sampling in shaders
+- [shader-programming-glsl.md](shader-programming-glsl.md) - Core GLSL vertex/fragment shader patterns
+- [Three.js Official Docs](https://threejs.org/docs/) - Built-in materials, `EffectComposer` post-processing, and texture sampling

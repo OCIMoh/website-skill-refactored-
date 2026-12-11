@@ -18,17 +18,46 @@ A neutral, non-biased index of skills, pattern libraries, and external component
 - **Atmospheric WebGL / GLSL Shaders & Video Textures:** [shader-programming-glsl.md](references/shader-programming-glsl.md) & [threejs-shaders.md](references/threejs-shaders.md)  
   *Use for:* Full-bleed `VideoTexture` noise dissolves, cursor-reactive fluid ripples, and **continuous multi-section GLSL ambient mood shaders** (`uScroll`, `uColor`, `uIntro` driven by GSAP).
   *External refs:* **Codrops (`tympanus.net/codrops`)** — *Creative WebGL Image Transitions*, *Cinematic Scroll Animations with GSAP & Three.js*, *Ping-Pong FBO Cursor Displacement*; **Awwwards SOTD** — *SplitText Masked Staggers*, *Box-to-Fullscreen Expansion*.
+- **Grid Composition & Spatial Geometry:** [grid-composition.md](references/grid-composition.md)  
+  *Use for:* Understanding conventional grids, alternative spatial systems, grid-breaking techniques, asymmetry, overlap, full-bleed layouts and responsive composition. Helps the agent decide when to preserve, modify or abandon a conventional grid.
+  ## 1B. External Composition & Layout Research
+
+Explore external sources when investigating different ways to organize content spatially.
+
+- **CSS Grid & Layout Mechanics:**
+  - [Josh Comeau — Full-Bleed Layout Using CSS Grid](https://www.joshwcomeau.com/css/full-bleed/)
+  - [Ryan Mulligan — Layout Breakouts with CSS Grid](https://ryanmulligan.dev/blog/layout-breakouts-with-css-grid/)
+  - [MDN — CSS Grid](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout)
+  - [MDN — Subgrid](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Subgrid)
+
+- **Visual Inspiration & Composition Research:**
+  - [Awwwards](https://www.awwwards.com/)
+  - [SiteInspire](https://www.siteinspire.com/)
+  - [Godly](https://godly.website/)
+  - [Codrops](https://tympanus.net/codrops/)
+
+**Research rule:** Do not copy complete layouts or assume popular examples are automatically appropriate. Extract the underlying spatial relationships, hierarchy and interaction ideas, then adapt them to the project's creative thesis and audience.
 
 ---
 
-## 2B. When to Use WebGL / Shaders / Video Across ANY Section (Not Just the Hero)
-- **Use a WebGL `VideoTexture` or GLSL Shader when:**
-  1. A section has a wide viewport (`>= 40%` empty background) that feels flat next to an atmospheric Hero.
-  2. You want **scroll-driven mood shifts** (`uColor` / `uScroll` uniforms synced with GSAP `ScrollTrigger`) instead of abrupt CSS hex swaps.
-  3. You want a physical opening/closing reveal (e.g. noise dissolve, heat-shimmer, or radial wipe).
-- **Keep contrast & readability safe when:**
-  - Text sits over the shader: keep shader contrast controlled behind body copy, or place high-contrast cards on top of a dark/moody shader ground.
-  - Comparing exact product colors: keep the **product photos** crisp and un-distorted, and put the living WebGL mood **behind** the cards.
+## 2B. Choosing WebGL / Shaders / Video Across Any Section
+
+WebGL, GLSL shaders and video are creative mediums, not default requirements.
+
+Consider them when they offer something meaningfully better than simpler techniques:
+
+- **WebGL / GLSL:** Interactive visual environments, fluid distortion, procedural materials, dynamic lighting, complex image reveals or continuous shader-driven visual experiences.
+- **VideoTexture:** Real captured or generated motion, atmospheric movement, cinematic surfaces or image-based transitions.
+- **Scroll-driven shaders:** When changes in lighting, color or distortion genuinely reinforce the page's narrative or section progression.
+- **Simpler alternatives:** CSS, SVG, still photography, gradients, Canvas and DOM animation may achieve the same goal with less complexity.
+
+Evaluate each medium against the creative thesis, visual impact, implementation cost, performance, accessibility and mobile behaviour.
+
+**Readability and accuracy:**
+- Keep shader contrast controlled behind text and preserve readable content.
+- Keep product photography crisp when accurate color or material comparison matters.
+- Avoid expensive effects that add little to the experience.
+- Do not introduce a medium simply because the surrounding sections use it.
 
 ---
 
@@ -55,16 +84,31 @@ You are not locked into one medium per site. Mix and match **WebGL/GLSL shaders,
 
 ---
 
-## 4. The 4 Enhancement Levers (Post-Asset & "Too Tame" Audit)
-When a section feels flat, empty, or weak compared to its neighbors, diagnose across these 4 levers instead of making literal padding/border tweaks:
+## 4. Enhancement Levers (Post-Asset & Whole-Page Audit)
 
-| Lever | What it fixes | Concrete moves |
-| :--- | :--- | :--- |
-| **1. Depth / WebGL** | Empty hex backgrounds, flat hero/closing voids | `VideoTexture` noise dissolves, organic mood-cloud shaders (`uColorA`/`uColorB` tweened via GSAP), ambient light shaders |
-| **2. 3D Perspective** | Flat 2D card rows that sit static on scroll | True `perspective` / `rotateY` / `translateZ` orbit driven continuously by scroll progress |
-| **3. Scrub & Clip-Path Physics** | Static media boxes, sudden entrances | Opposing counter-scrubbing giant type, `clip-path: inset()` wipes + `scale-settle`, staggered line reveals |
-| **4. Tonal Bookends** | Anticlimactic endings, low card contrast | Dark/light section polarity so closing cards and CTAs pop |
+When a section feels flat, weak, repetitive or disconnected from its neighbours, diagnose the actual problem before choosing an enhancement.
 
+Use these levers as a creative diagnostic library, not a mandatory checklist.
+
+| Lever | What it can improve | Possible techniques |
+|---|---|---|
+| **1. Composition & Spatial Geometry** | Predictable layouts, weak focal points, repetitive sections | Grid-breaking, asymmetry, overlap, full-bleed media, scale contrast, spatial layering |
+| **2. Depth & Visual Atmosphere** | Flat surfaces, weak visual separation, lifeless environments | Lighting, material textures, WebGL, shaders, video, photography, subtle shadows |
+| **3. Motion & Interaction** | Static experiences, weak storytelling, unresponsive interfaces | Scroll choreography, 3D perspective, clip-path reveals, interactive objects, meaningful micro-interactions |
+| **4. Typography & Information Hierarchy** | Weak messaging, poor scan paths, monotonous content | Oversized type, editorial composition, typographic contrast, spatial text placement |
+| **5. Rhythm & Section Relationships** | Repetitive pacing, disconnected sections, anticlimactic endings | Tonal bookends, visual contrast, match cuts, spatial handoffs, intentional pauses |
+| **6. Interaction & Usability** | Unclear controls, friction, weak feedback | Better affordances, direct selection, responsive states, accessible interaction patterns |
+
+### Enhancement Decision
+
+1. Identify the actual weakness before proposing a solution.
+2. Consider more than one possible approach when meaningful alternatives exist.
+3. Prefer the solution that strengthens the creative thesis and visitor experience.
+4. Do not automatically add motion, depth, shaders or visual complexity.
+5. Evaluate the result against neighbouring sections and the complete page.
+6. Preserve usability, accessibility, responsive behaviour and performance.
+
+An enhancement is successful when it improves the experience, not merely when it makes the section more visually complicated.
 ---
 
 ## 5. Anti-Bias Check (Before Presenting 4 Options)
